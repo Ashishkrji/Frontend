@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Title and Description -->
+    <title>BB AI - Smart Content Creation Tool for Creators & Marketers</title>
+    <meta name="description"
+      content="BB AI is a powerful content creation tool designed for bloggers, marketers, and creators. Generate engaging content effortlessly with AI.">
+
+    <!-- Keywords -->
+    <meta name="keywords"
+      content="AI content creator, BB AI, blogging tool, marketing content, AI writing, content automation">
+
+    <!-- Author -->
+    <meta name="author" content="BB AI Team">
+
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:title" content="BB AI - Smart Content Creation Tool">
+    <meta property="og:description"
+      content="Create high-quality content with BB AI, your intelligent writing assistant.">
+    <meta property="og:image"
+      content="https://yourdomain.com/assets/images/og-image.png">
+    <meta property="og:url" content="https://yourdomain.com">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BB AI - Smart Content Creation Tool">
+    <meta name="twitter:description"
+      content="Generate engaging content with BB AI, the ultimate tool for creators.">
+    <meta name="twitter:image"
+      content="https://yourdomain.com/assets/images/twitter-card.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32"
+      href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16"
+      href="assets/images/favicon-16x16.png">
+
+    <!-- Styles and Scripts -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet">
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+    :root {
+      --primary-dark: #000000;
+      --primary-light: #ffffff;
+      --secondary-dark: #333333;
+      --secondary-light: #f8f9fa;
+    }
+    body {
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .navbar {
+      background: rgba(255, 255, 255, 0.95) !important;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+    }
+    .btn-primary {
+      background-color: var(--primary-dark);
+      border: none;
+      padding: 12px 24px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      color: white;
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    .btn-outline-dark {
+      border: 2px solid var(--primary-dark);
+      color: var(--primary-dark);
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .btn-outline-dark:hover {
+      background-color: var(--primary-dark);
+      color: white !important;
+    }
+    .hero-section {
+      background-color: var(--secondary-light);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-generator {
+      border-radius: 20px;
+      border: none;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      background: white;
+      transition: transform 0.3s ease;
+    }
+    .card-generator:hover {
+      transform: translateY(-5px);
+    }
+    .feature-card {
+      border-radius: 16px;
+      border: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      height: 100%;
+      background: white;
+    }
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+    .pricing-card {
+      border-radius: 20px;
+      border: none;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      background: white;
+    }
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+    .pricing-card.popular::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--primary-dark);
+    }
+    .popular-badge {
+      background-color: var(--primary-dark);
+      color: white;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 15px;
+      border-radius: 20px;
+    }
+    .hashtag {
+      background-color: var(--primary-dark);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 50px;
+      display: inline-block;
+      margin: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    .hashtag:hover {
+      transform: scale(1.05);
+    }
+    .footer {
+      background: var(--primary-dark);
+      color: white;
+    }
+    .footer a {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .footer a:hover {
+      color: white;
+    }
+    .payment-modal .modal-content {
+      border-radius: 20px;
+      border: none;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    }
+    .payment-method {
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .payment-method:hover, .payment-method.active {
+      border-color: var(--primary-dark);
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+    .payment-method i {
+      font-size: 24px;
+      margin-right: 10px;
+      color: var(--primary-dark);
+    }
+    .list-group-item {
+      border-radius: 10px !important;
+      margin-bottom: 8px;
+      border: 1px solid #e2e8f0;
+      transition: all 0.3s ease;
+    }
+    .list-group-item:hover {
+      background-color: #f1f5f9;
+      transform: translateX(5px);
+    }
+    .section-title {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background-color: var(--primary-dark);
+      border-radius: 2px;
+    }
+    .demo-video {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    .trial-form {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+    @media (max-width: 768px) {
+      .hero-section {
+        padding-top: 100px !important;
+      }
+      .navbar-collapse {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        margin-top: 15px;
+      }
+      .pricing-card.popular {
+        margin-top: 30px;
+      }
+    }
+  </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white border-bottom fixed-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2"
+          href="index.html">
+          <img src="assets/images/logo.png" alt="BB AI Logo" width="30"
+            height="30">
+          <span class="text-dark">BB</span> AI
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse text-center" id="navbarContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+            <li class="nav-item"><a class="nav-link"
+                href="#features">Features</a></li>
+            <li class="nav-item"><a class="nav-link"
+                href="#pricing">Pricing</a></li>
+            <li class="nav-item"><a class="nav-link"
+                href="#contact">Contact</a></li>
+          </ul>
+          <div class="ms-lg-3 d-flex gap-2 mt-3 mt-lg-0 align-items-center">
+            <!-- Removed Theme Toggle Button -->
+            <!-- Removed Upgrade Now Button -->
+            <button class="btn btn-outline-dark" data-bs-toggle="modal"
+              data-bs-target="#trialModal" data-bs-tab="login-tab">
+              Login
+            </button>
+            <button class="btn btn-primary" data-bs-toggle="modal"
+              data-bs-target="#trialModal" data-bs-tab="signup-tab">
+              Sign Up Free
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!-- Hero -->
+    <section id="hero" class="py-5 mt-5 hero-section">
+      <div class="container py-5 position-relative">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0">
+            <h1 class="display-4 fw-bold mb-4">Create & Optimize Your Content
+              Like a Pro 🚀</h1>
+            <p class="lead mb-4">AI-powered tools for blogs, reels, videos, SEO
+              & more. Perfect for content creators worldwide.</p>
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <button class="btn btn-primary btn-lg px-4 py-3"
+                data-bs-toggle="modal" data-bs-target="#trialModal"
+                data-bs-tab="signup-tab">
+                <i class="bi bi-stars me-2"></i>Start Free Trial
+              </button>
+              <button class="btn btn-outline-dark btn-lg px-4 py-3"
+                data-bs-toggle="modal" data-bs-target="#demoModal">
+                <i class="bi bi-play-circle me-2"></i>Watch Demo
+              </button>
+            </div>
+            <div class="d-flex align-items-center gap-4 mt-4">
+              <div>
+                <h3 class="fw-bold mb-0">10K+</h3>
+                <p class="text-muted mb-0">Active Users</p>
+              </div>
+              <div>
+                <h3 class="fw-bold mb-0">99%</h3>
+                <p class="text-muted mb-0">Satisfaction</p>
+              </div>
+              <div>
+                <h3 class="fw-bold mb-0">24/7</h3>
+                <p class="text-muted mb-0">Support</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <!-- Content Generator -->
+            <div class="card card-generator p-4">
+              <h5 class="mb-4 text-center">Content Generator</h5>
+              <div class="input-group mb-4">
+                <input type="text" id="keywordInput"
+                  class="form-control form-control-lg"
+                  placeholder="Enter topic (e.g., Digital Marketing)">
+                <button class="btn btn-primary" onclick="generateContent()">
+                  <i class="bi bi-lightning-fill"></i> Generate
+                </button>
+              </div>
+              <div id="generatedOutput" style="display: none;">
+                <div class="mb-4">
+                  <h6 class="fw-bold mb-3">Titles:</h6>
+                  <ul id="titlesList" class="list-group list-group-flush"></ul>
+                </div>
+                <div class="mb-4">
+                  <h6 class="fw-bold mb-3">Descriptions:</h6>
+                  <ul id="descList" class="list-group list-group-flush"></ul>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-3">Hashtags:</h6>
+                  <div id="hashtagsList" class="d-flex flex-wrap gap-2"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold section-title">Powerful Features</h2>
+          <p class="text-muted mt-4">Everything you need to grow as a content
+            creator.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card p-4">
+              <div class="text-center mb-4">
+                <div
+                  class="bg-dark bg-opacity-10 d-inline-flex p-3 rounded-circle">
+                  <i class="bi bi-pencil-square fs-2 text-dark"></i>
+                </div>
+              </div>
+              <h5 class="text-center fw-bold mb-3">Auto Content Generator</h5>
+              <p class="text-muted text-center">AI creates titles, hashtags, and
+                descriptions in seconds.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card p-4">
+              <div class="text-center mb-4">
+                <div
+                  class="bg-dark bg-opacity-10 d-inline-flex p-3 rounded-circle">
+                  <i class="bi bi-camera-reels fs-2 text-dark"></i>
+                </div>
+              </div>
+              <h5 class="text-center fw-bold mb-3">Video Editor</h5>
+              <p class="text-muted text-center">Quickly trim and enhance reels
+                or shorts for all platforms.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card p-4">
+              <div class="text-center mb-4">
+                <div
+                  class="bg-dark bg-opacity-10 d-inline-flex p-3 rounded-circle">
+                  <i class="bi bi-graph-up-arrow fs-2 text-dark"></i>
+                </div>
+              </div>
+              <h5 class="text-center fw-bold mb-3">SEO & Keyword Tools</h5>
+              <p class="text-muted text-center">Get keyword suggestions and
+                optimize for search engines.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card p-4">
+              <div class="text-center mb-4">
+                <div
+                  class="bg-dark bg-opacity-10 d-inline-flex p-3 rounded-circle">
+                  <i class="bi bi-calendar-check fs-2 text-dark"></i>
+                </div>
+              </div>
+              <h5 class="text-center fw-bold mb-3">Content Calendar</h5>
+              <p class="text-muted text-center">Plan, schedule and get reminders
+                for your content strategy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-5 bg-light">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold section-title">Affordable Pricing</h2>
+          <p class="text-muted mt-4">Choose a plan that fits your needs.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-6 col-lg-4">
+            <div class="pricing-card p-5">
+              <h5 class="fw-bold text-center mb-4">Free</h5>
+              <h3 class="text-center mb-4">₹0<span
+                  class="fs-6 text-muted">/month</span></h3>
+              <ul class="list-unstyled mb-4">
+                <li class="mb-3"><i
+                    class="bi bi-check-circle-fill text-success me-2"></i> 3
+                  Reels / month</li>
+                <li class="mb-3"><i
+                    class="bi bi-check-circle-fill text-success me-2"></i> 1
+                  Blog Post</li>
+                <li class="mb-3"><i
+                    class="bi bi-check-circle-fill text-success me-2"></i> Basic
+                  SEO Tools</li>
+                <li class="mb-3 text-muted"><i
+                    class="bi bi-x-circle-fill me-2"></i> AI Suggestions</li>
+                <li class="mb-3 text-muted"><i
+                    class="bi bi-x-circle-fill me-2"></i> Analytics
+                  Dashboard</li>
+              </ul>
+              <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                data-bs-toggle="modal" data-bs-target="#trialModal"
+                data-bs-tab="signup-tab">Start
+                Free</button>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="pricing-card p-5 popular">
+              <div class="text-center mb-3">
+                <span class="popular-badge">MOST POPULAR</span>
+              </div>
+              <h5 class="fw-bold text-center mb-4">Pro</h5>
+              <h3 class="text-center mb-4">₹1,999<span
+                  class="fs-6 text-muted">/year</span></h3>
+              <ul class="list-unstyled mb-4">
+                <li class="mb-3"><i
+                    class="bi bi-check-circle-fill text-success me-2"></i>
+                  Unlimited Content</li>
+                <li class="mb-3"><i
+                    class="bi bi-check-circle-fill text-success me-2"></i> AI
+                  Suggestions</li>
+                <li class="mb-3"><i
+                    class="bi bi-check-circle-fill text-success me-2"></i>
+                  Analytics Dashboard</li>
+                <li class="mb-3"><i
+                    class="bi bi-check-circle-fill text-success me-2"></i>
+                  Priority Support</li>
+                <li class="mb-3"><i
+                    class="bi bi-check-circle-fill text-success me-2"></i>
+                  Content Scheduler</li>
+              </ul>
+              <button class="btn btn-primary w-100 py-3 fw-bold"
+                data-bs-toggle="modal" data-bs-target="#paymentModal">
+                <i class="bi bi-rocket-takeoff me-2"></i>Upgrade Now
+              </button>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="pricing-card p-5">
+              <h5 class="fw-bold text-center mb-4">Agency</h5>
+              <h3 class="text-center mb-4">₹9,999<span
+                  class="fs-6 text-muted">/year</span></h3>
+              <ul class="list-unstyled mb-4">
+                <li class="mb-3"><i
+                    class="bi bi-check-circle-fill text-success me-2"></i>
+                  Multi-user Access</li>
+                <li class="mb-3"><i
+                    class="bi bi-check-circle-fill text-success me-2"></i>
+                  White-label Option</li>
+                <li class="mb-3"><i
+                    class="bi bi-check-circle-fill text-success me-2"></i>
+                  Custom Integrations</li>
+                <li class="mb-3"><i
+                    class="bi bi-check-circle-fill text-success me-2"></i>
+                  Dedicated Support</li>
+                <li class="mb-3"><i
+                    class="bi bi-check-circle-fill text-success me-2"></i>
+                  Advanced Analytics</li>
+              </ul>
+              <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                data-bs-toggle="modal" data-bs-target="#paymentModal">
+                <i class="bi bi-envelope me-2"></i>Contact Sales
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold section-title">Contact Us</h2>
+          <p class="text-muted mt-4">Have questions? We'd love to hear from
+            you.</p>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-5">
+              <form id="contactForm">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <label for="contactName" class="form-label fw-bold">Full
+                      Name</label>
+                    <input type="text" class="form-control form-control-lg"
+                      id="contactName" placeholder="Your full name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contactEmail" class="form-label fw-bold">Email
+                      address</label>
+                    <input type="email" class="form-control form-control-lg"
+                      id="contactEmail" placeholder="you@example.com" required>
+                  </div>
+                </div>
+                <div class="mb-4">
+                  <label for="contactSubject"
+                    class="form-label fw-bold">Subject</label>
+                  <input type="text" class="form-control form-control-lg"
+                    id="contactSubject" placeholder="How can we help?">
+                </div>
+                <div class="mb-4">
+                  <label for="contactMessage"
+                    class="form-label fw-bold">Message</label>
+                  <textarea class="form-control form-control-lg"
+                    id="contactMessage" rows="5"
+                    placeholder="Your message here..." required></textarea>
+                </div>
+                <button type="submit"
+                  class="btn btn-primary btn-lg w-100 py-3 fw-bold">
+                  <i class="bi bi-send me-2"></i>Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer pt-5 pb-4">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-md-3 mb-4 mb-md-0">
+            <h5 class="fw-bold mb-3">
+              <img src="assets/images/footer-logo.png" alt="BB AI" width="24"
+                height="24" class="me-2">
+              BB AI
+            </h5>
+            <p class="text-white-50">AI-powered content creation platform for
+              modern creators.</p>
+            <div class="d-flex gap-3">
+              <a href="#" class="text-white"><i
+                  class="bi bi-instagram fs-4"></i></a>
+              <a href="#" class="text-white"><i
+                  class="bi bi-facebook fs-4"></i></a>
+              <a href="#" class="text-white"><i
+                  class="bi bi-youtube fs-4"></i></a>
+              <a href="#" class="text-white"><i
+                  class="bi bi-twitter fs-4"></i></a>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4 mb-md-0">
+            <h6 class="fw-bold mb-3">Product</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="product.html"
+                  class="text-white-50 text-decoration-none">Product</a></li>
+              <li class="mb-2"><a href="features.html"
+                  class="text-white-50 text-decoration-none">Features</a></li>
+              <li class="mb-2"><a href="pricing.html"
+                  class="text-white-50 text-decoration-none">Pricing</a></li>
+              <li class="mb-2"><a href="api.html"
+                  class="text-white-50 text-decoration-none">API</a></li>
+              <li class="mb-2"><a href="integrations.html"
+                  class="text-white-50 text-decoration-none">Integrations</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3 mb-4 mb-md-0">
+            <h6 class="fw-bold mb-3">Support</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="help-center.html"
+                  class="text-white-50 text-decoration-none">Help
+                  Center</a></li>
+              <li class="mb-2"><a href="#contact"
+                  class="text-white-50 text-decoration-none">Contact</a></li>
+              <li class="mb-2"><a href="community.html"
+                  class="text-white-50 text-decoration-none">Community</a></li>
+              <li class="mb-2"><a href="status.html"
+                  class="text-white-50 text-decoration-none">Status</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3">
+            <h6 class="fw-bold mb-3">Legal</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="privacy-policy.html"
+                  class="text-white-50 text-decoration-none">Privacy
+                  Policy</a></li>
+              <li class="mb-2"><a href="terms-of-service.html"
+                  class="text-white-50 text-decoration-none">Terms of
+                  Service</a></li>
+              <li class="mb-2"><a href="cookie-policy.html"
+                  class="text-white-50 text-decoration-none">Cookie
+                  Policy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-top border-secondary pt-4 mt-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
+          <span class="text-white-50 mb-3 mb-md-0">© 2025 BB AI. All rights
+            reserved.</span>
+          <span class="text-white-50"><i class="bi bi-geo-alt me-1"></i>Made in
+            India 🇮🇳</span>
+        </div>
+      </div>
+    </footer>
+    <!-- Trial/Login Modal -->
+    <div class="modal fade" id="trialModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold">Account Access</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"
+              aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <!-- Nav Tabs -->
+            <ul class="nav nav-tabs mb-4" id="accountTab" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="login-tab"
+                  data-bs-toggle="tab" data-bs-target="#loginTab" type="button"
+                  role="tab" aria-controls="loginTab"
+                  aria-selected="true">Login</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="signup-tab" data-bs-toggle="tab"
+                  data-bs-target="#signupTab" type="button" role="tab"
+                  aria-controls="signupTab" aria-selected="false">Sign Up
+                  Free</button>
+              </li>
+            </ul>
+            <!-- Tab Content -->
+            <div class="tab-content" id="accountTabContent">
+              <!-- Login Tab -->
+              <div class="tab-pane fade show active" id="loginTab"
+                role="tabpanel" aria-labelledby="login-tab">
+                <div class="trial-form">
+                  <h5 class="fw-bold mb-4">Login to Your Account</h5>
+                  <form id="loginForm">
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold">Email
+                        Address</label>
+                      <input type="email" class="form-control form-control-lg"
+                        id="loginEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold">Password</label>
+                      <input type="password"
+                        class="form-control form-control-lg" id="loginPassword"
+                        placeholder="Enter your password" required>
+                    </div>
+                    <div class="mb-3 form-check">
+                      <input class="form-check-input" type="checkbox"
+                        id="rememberMe">
+                      <label class="form-check-label" for="rememberMe">
+                        Remember me
+                      </label>
+                    </div>
+                    <button type="submit"
+                      class="btn btn-primary w-100 py-3 fw-bold">
+                      <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                    </button>
+                  </form>
+                  <div class="text-center mt-3">
+                    <small class="text-muted">Don't have an account? <a href="#"
+                        class="text-dark"
+                        onclick="switchToTab('signup-tab')">Sign up</a></small>
+                  </div>
+                </div>
+              </div>
+              <!-- Signup Tab -->
+              <div class="tab-pane fade" id="signupTab" role="tabpanel"
+                aria-labelledby="signup-tab">
+                <div class="trial-form">
+                  <h5 class="fw-bold mb-4">Create Your Free Account</h5>
+                  <form id="signupForm">
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold">Full Name</label>
+                      <input type="text" class="form-control form-control-lg"
+                        id="signupName" placeholder="Enter your full name"
+                        required>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold">Email
+                        Address</label>
+                      <input type="email" class="form-control form-control-lg"
+                        id="signupEmail" placeholder="Enter your email"
+                        required>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold">Password</label>
+                      <input type="password"
+                        class="form-control form-control-lg" id="signupPassword"
+                        placeholder="Create a password" required>
+                    </div>
+                    <div class="form-check mb-4">
+                      <input class="form-check-input" type="checkbox" id="terms"
+                        required>
+                      <label class="form-check-label" for="terms">
+                        I agree to the <a href="terms-of-service.html"
+                          class="text-dark">Terms of
+                          Service</a> and <a href="privacy-policy.html"
+                          class="text-dark">Privacy
+                          Policy</a>
+                      </label>
+                    </div>
+                    <button type="submit"
+                      class="btn btn-primary w-100 py-3 fw-bold">
+                      <i class="bi bi-rocket-takeoff me-2"></i>Start Free Trial
+                    </button>
+                    <div class="text-center mt-3">
+                      <small class="text-muted">7-day free trial. No credit card
+                        required.</small>
+                    </div>
+                    <div class="text-center mt-3">
+                      <small class="text-muted">Already have an account? <a
+                          href="#" class="text-dark"
+                          onclick="switchToTab('login-tab')">Log in</a></small>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Demo Modal -->
+    <div class="modal fade" id="demoModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold">BB AI Platform Demo</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"
+              aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-0">
+            <div class="demo-video bg-dark">
+              <div class="ratio ratio-16x9">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                  title="BB AI Demo" allowfullscreen></iframe>
+              </div>
+            </div>
+            <div class="p-5">
+              <div class="row">
+                <div class="col-lg-8">
+                  <h5 class="fw-bold mb-3">See BB AI in Action</h5>
+                  <p class="text-muted">Watch how BB AI transforms content
+                    creation with powerful AI tools. Learn how to generate
+                    engaging content, optimize for SEO, and manage your content
+                    calendar - all in one platform.</p>
+                  <div class="row mt-4">
+                    <div class="col-md-6">
+                      <div class="d-flex align-items-center mb-3">
+                        <div
+                          class="bg-dark bg-opacity-10 p-2 rounded-circle me-3">
+                          <i class="bi bi-lightning-fill text-dark"></i>
+                        </div>
+                        <div>
+                          <h6 class="fw-bold mb-0">Lightning Fast</h6>
+                          <p class="text-muted mb-0 small">Generate content in
+                            seconds</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="d-flex align-items-center mb-3">
+                        <div
+                          class="bg-dark bg-opacity-10 p-2 rounded-circle me-3">
+                          <i class="bi bi-graph-up-arrow text-dark"></i>
+                        </div>
+                        <div>
+                          <h6 class="fw-bold mb-0">SEO Optimized</h6>
+                          <p class="text-muted mb-0 small">Boost your search
+                            rankings</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="d-flex align-items-center mb-3">
+                        <div
+                          class="bg-dark bg-opacity-10 p-2 rounded-circle me-3">
+                          <i class="bi bi-calendar-check text-dark"></i>
+                        </div>
+                        <div>
+                          <h6 class="fw-bold mb-0">Smart Scheduling</h6>
+                          <p class="text-muted mb-0 small">Plan and publish
+                            effortlessly</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="d-flex align-items-center mb-3">
+                        <div
+                          class="bg-dark bg-opacity-10 p-2 rounded-circle me-3">
+                          <i class="bi bi-camera-reels text-dark"></i>
+                        </div>
+                        <div>
+                          <h6 class="fw-bold mb-0">Video Editing</h6>
+                          <p class="text-muted mb-0 small">Create stunning
+                            videos</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-4">
+                  <div class="bg-light p-4 rounded">
+                    <h6 class="fw-bold mb-3">Ready to Get Started?</h6>
+                    <p class="text-muted small mb-4">Join thousands of content
+                      creators who are already using BB AI to grow their
+                      audience.</p>
+                    <button class="btn btn-primary w-100 mb-3"
+                      data-bs-toggle="modal" data-bs-target="#trialModal"
+                      data-bs-tab="signup-tab">
+                      <i class="bi bi-stars me-2"></i>Start Free Trial
+                    </button>
+                    <button class="btn btn-outline-dark w-100"
+                      data-bs-toggle="modal" data-bs-target="#paymentModal">
+                      <i class="bi bi-credit-card me-2"></i>Upgrade Now
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold">Complete Your Purchase</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"
+              aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-lg-5">
+                <h6 class="fw-bold mb-4">Payment Method</h6>
+                <div class="payment-method mb-3 active" data-payment="card">
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-credit-card"></i>
+                    <div>
+                      <div class="fw-bold">Credit/Debit Card</div>
+                      <div class="text-muted small">Pay with Visa, Mastercard,
+                        etc.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="payment-method mb-3" data-payment="upi">
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-upc-scan"></i>
+                    <div>
+                      <div class="fw-bold">UPI QR Code</div>
+                      <div class="text-muted small">Scan QR code with any UPI
+                        app</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="payment-method mb-4" data-payment="netbanking">
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-bank"></i>
+                    <div>
+                      <div class="fw-bold">Net Banking</div>
+                      <div class="text-muted small">Pay directly from your
+                        bank</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card border-0 bg-light p-4">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <div class="text-muted">Plan</div>
+                      <div class="fw-bold" id="selectedPlan">Pro Plan
+                        (Annual)</div>
+                    </div>
+                    <div class="text-end">
+                      <div class="text-muted">Amount</div>
+                      <div class="fw-bold" id="selectedAmount">₹1,999</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <div id="paymentContent">
+                  <!-- Credit Card Payment -->
+                  <div id="cardPayment" class="payment-option">
+                    <h6 class="fw-bold mb-4">Card Details</h6>
+                    <form id="cardPaymentForm">
+                      <div class="mb-3">
+                        <label class="form-label small fw-bold">Card
+                          Number</label>
+                        <input type="text" class="form-control form-control-lg"
+                          placeholder="1234 5678 9012 3456" required>
+                      </div>
+                      <div class="row">
+                        <div class="col-6">
+                          <label class="form-label small fw-bold">Expiry
+                            Date</label>
+                          <input type="text"
+                            class="form-control form-control-lg"
+                            placeholder="MM/YY" required>
+                        </div>
+                        <div class="col-6">
+                          <label class="form-label small fw-bold">CVV</label>
+                          <input type="text"
+                            class="form-control form-control-lg"
+                            placeholder="123" required>
+                        </div>
+                      </div>
+                      <div class="mb-4">
+                        <label class="form-label small fw-bold">Cardholder
+                          Name</label>
+                        <input type="text" class="form-control form-control-lg"
+                          placeholder="Full name as on card" required>
+                      </div>
+                      <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox"
+                          id="saveCard">
+                        <label class="form-check-label" for="saveCard">
+                          Save card for future payments
+                        </label>
+                      </div>
+                      <button type="submit"
+                        class="btn btn-primary w-100 py-3 fw-bold">
+                        <i class="bi bi-shield-lock me-2"></i>Pay ₹1,999
+                        Securely
+                      </button>
+                    </form>
+                  </div>
+                  <!-- UPI Payment -->
+                  <div id="upiPayment" class="payment-option"
+                    style="display: none;">
+                    <h6 class="fw-bold mb-4">UPI Payment</h6>
+                    <div class="text-center mb-4">
+                      <div class="bg-light p-3 rounded mb-3">
+                        <img
+                          src="https://placehold.co/200x200/000000/ffffff?text=UPI+QR+CODE"
+                          alt="UPI QR Code" class="img-fluid">
+                      </div>
+                      <p class="text-muted">Scan this QR code with any UPI
+                        app</p>
+                      <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>UPI ID:
+                        <strong>9965453687@ybl</strong>
+                      </div>
+                    </div>
+                    <form id="upiPaymentForm">
+                      <div class="mb-3">
+                        <label class="form-label small fw-bold">Transaction ID
+                          (After Payment)</label>
+                        <input type="text" class="form-control form-control-lg"
+                          placeholder="Enter UPI transaction ID" required>
+                      </div>
+                      <button type="submit"
+                        class="btn btn-primary w-100 py-3 fw-bold">
+                        <i class="bi bi-check-circle me-2"></i>Confirm Payment
+                      </button>
+                    </form>
+                  </div>
+                  <!-- Net Banking Payment -->
+                  <div id="netbankingPayment" class="payment-option"
+                    style="display: none;">
+                    <h6 class="fw-bold mb-4">Net Banking</h6>
+                    <form id="netbankingPaymentForm">
+                      <div class="mb-3">
+                        <label class="form-label small fw-bold">Select
+                          Bank</label>
+                        <select class="form-select form-select-lg" required>
+                          <option value>Select your bank</option>
+                          <option>State Bank of India</option>
+                          <option>HDFC Bank</option>
+                          <option>ICICI Bank</option>
+                          <option>Axis Bank</option>
+                          <option>Punjab National Bank</option>
+                          <option>Bank of Baroda</option>
+                        </select>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label small fw-bold">Username</label>
+                        <input type="text" class="form-control form-control-lg"
+                          placeholder="Enter your banking username" required>
+                      </div>
+                      <div class="mb-4">
+                        <label class="form-label small fw-bold">Password</label>
+                        <input type="password"
+                          class="form-control form-control-lg"
+                          placeholder="Enter your banking password" required>
+                      </div>
+                      <button type="submit"
+                        class="btn btn-primary w-100 py-3 fw-bold">
+                        <i class="bi bi-bank me-2"></i>Proceed to Bank
+                      </button>
+                      <div class="text-center mt-3">
+                        <small class="text-muted">
+                          <i class="bi bi-shield-lock me-1"></i>You will be
+                          redirected to your bank's secure page
+                        </small>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center p-5">
+          <div class="mb-4">
+            <div class="bg-dark bg-opacity-10 d-inline-flex p-4 rounded-circle">
+              <i class="bi bi-check-circle-fill text-dark fs-1"></i>
+            </div>
+          </div>
+          <h3 class="fw-bold mb-3">Payment Successful!</h3>
+          <p class="text-muted mb-4">Your plan has been activated. Welcome to
+            the BB AI family!</p>
+          <div class="d-flex gap-3 justify-content-center">
+            <button type="button" class="btn btn-primary"
+              data-bs-dismiss="modal">Go to Dashboard</button>
+            <button type="button" class="btn btn-outline-dark"
+              data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Scripts -->
+    <script>
+    // --- MODAL TAB SWITCHING LOGIC ---
+    // Function to switch tabs in the trialModal
+    function switchToTab(tabId) {
+      const triggerEl = document.getElementById(tabId);
+      if (triggerEl) {
+        bootstrap.Tab.getOrCreateInstance(triggerEl).show();
+      }
+    }
+
+    // Ensure the correct tab is shown when modal buttons are clicked
+    document.querySelectorAll('[data-bs-target="#trialModal"]').forEach(button => {
+      button.addEventListener('click', function () {
+        const tabToShow = this.getAttribute('data-bs-tab');
+        if (tabToShow) {
+          setTimeout(() => switchToTab(tabToShow), 100); // Small delay to ensure modal is rendered
+        }
+      });
+    });
+    // --- END MODAL TAB SWITCHING ---
+
+    // --- PAYMENT METHOD SELECTION ---
+    document.querySelectorAll('.payment-method').forEach(method => {
+      method.addEventListener('click', function () {
+        document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('active'));
+        this.classList.add('active');
+        document.querySelectorAll('.payment-option').forEach(option => {
+          option.style.display = 'none';
+        });
+        const paymentType = this.getAttribute('data-payment');
+        document.getElementById(paymentType + 'Payment').style.display = 'block';
+      });
+    });
+    // --- END PAYMENT METHOD SELECTION ---
+
+    // --- USER AUTHENTICATION STATE ---
+    let currentUser = null;
+    let isAuthenticated = false;
+
+    // Check for existing login on page load
+    window.addEventListener('DOMContentLoaded', (event) => {
+        const token = localStorage.getItem('bbai_user_token');
+        if (token) {
+            currentUser = { token: token };
+            isAuthenticated = true;
+            // Update UI to reflect logged-in state if needed
+            // e.g., hide/show certain buttons
+            console.log("User is already logged in.");
+        }
+        // You can also decode the JWT to get user info like email, plan etc.
+        // But for security, always verify the token on the backend for critical actions.
+    });
+    // --- END USER AUTHENTICATION STATE ---
+
+    // --- FORM SUBMISSION HANDLERS ---
+    // --- LOGIN FORM SUBMISSION ---
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      try {
+        // --- ACTUAL BACKEND API CALL FOR LOGIN ---
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          // Assume login endpoint returns { token: '...' }
+          const userToken = data.token;
+
+          // Store token in localStorage (consider sessionStorage for better security)
+          localStorage.setItem('bbai_user_token', userToken);
+
+          // Update frontend state
+          currentUser = { token: userToken };
+          isAuthenticated = true;
+
+          // Close modal
+          const modal = bootstrap.Modal.getInstance(document.getElementById('trialModal'));
+          modal.hide();
+
+          alert('Login successful!');
+          // UI update karein (e.g., login button hide, logout button show - agar ho to)
+          this.reset();
+        } else {
+          alert('Login failed: ' + data.error);
+        }
+      } catch (error) {
+        console.error('Login error:', error);
+        alert('An error occurred during login.');
+      }
+    });
+    // --- END LOGIN FORM SUBMISSION ---
+
+    // --- SIGNUP FORM SUBMISSION ---
+    document.getElementById('signupForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value;
+      const email = document.getElementById('signupEmail').value;
+      const password = document.getElementById('signupPassword').value;
+      try {
+        // --- ACTUAL BACKEND API CALL FOR SIGNUP ---
+        const response = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ name, email, password })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          // After signup, automatically log the user in or prompt for login
+          // For simplicity, we'll just alert and close the modal
+          // In a real app, you might want to automatically log them in
+          alert('Account created successfully! Please log in.');
+
+          // Close signup modal
+          const modal = bootstrap.Modal.getInstance(document.getElementById('trialModal'));
+          modal.hide();
+
+          // Reset signup form
+          this.reset();
+
+          // Automatically switch to login tab for convenience
+          switchToTab('login-tab');
+        } else {
+          alert('Signup failed: ' + data.error);
+        }
+      } catch (error) {
+        console.error('Signup error:', error);
+        alert('An error occurred during signup.');
+      }
+    });
+    // --- END SIGNUP FORM SUBMISSION ---
+
+    // --- CONTACT FORM SUBMISSION ---
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value;
+      const email = document.getElementById('contactEmail').value;
+      const subject = document.getElementById('contactSubject').value;
+      const message = document.getElementById('contactMessage').value;
+      try {
+        // --- ACTUAL BACKEND API CALL FOR CONTACT ---
+        const response = await fetch('/api/contact/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ name, email, subject, message })
+        });
+        const data = await response.json();
+        if (data.success) {
+          alert('Thank you for your message! We will get back to you soon.');
+          this.reset();
+        } else {
+          alert('Error: ' + data.error);
+        }
+      } catch (error) {
+        console.error('Contact Error:', error);
+        alert('An error occurred. Please try again.');
+      }
+    });
+    // --- END CONTACT FORM SUBMISSION ---
+
+    // --- PAYMENT FORM SUBMISSIONS ---
+    document.getElementById('cardPaymentForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      await processPayment('card');
+    });
+    document.getElementById('upiPaymentForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      await processPayment('upi');
+    });
+    document.getElementById('netbankingPaymentForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      await processPayment('netbanking');
+    });
+
+    async function processPayment(paymentMethod) {
+      try {
+        // In a real app, you would collect actual payment details
+        // For demo, we'll just record the payment
+        const transactionId = 'txn_' + Date.now() + Math.random().toString(36).substr(2, 9);
+        const amount = document.getElementById('selectedAmount').textContent.replace('₹', '').replace(',', '');
+        const plan = document.getElementById('selectedPlan').textContent.includes('Agency') ? 'Agency' : 'Pro';
+        const paymentData = {
+          userId: currentUser ? 'demo-user-id' : null,
+          transactionId,
+          amount: parseInt(amount),
+          plan,
+          paymentMethod
+        };
+        // --- ACTUAL BACKEND API CALL FOR PAYMENT CREATION ---
+        const response = await fetch('/api/payments/create', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(paymentData)
+        });
+        const data = await response.json();
+        if (data.success) {
+          // Close payment modal
+          const paymentModal = bootstrap.Modal.getInstance(document.getElementById('paymentModal'));
+          paymentModal.hide();
+          // Show success modal
+          const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+          successModal.show();
+          // Update user plan in frontend
+          if (currentUser) {
+            currentUser.plan = plan;
+          }
+        } else {
+          alert('Payment failed: ' + data.error);
+        }
+      } catch (error) {
+        console.error('Payment error:', error);
+        alert('An error occurred during payment processing.');
+      }
+    }
+    // --- END PAYMENT FORM SUBMISSIONS ---
+
+    // --- PRICING CARD CLICK HANDLERS ---
+    document.querySelectorAll('.pricing-card').forEach((card, index) => {
+      const buttons = card.querySelectorAll('button');
+      buttons.forEach(button => {
+        button.addEventListener('click', function() {
+          const planName = card.querySelector('h5').textContent;
+          let amount = '₹1,999';
+          if (planName.includes('Agency')) {
+            amount = '₹9,999';
+          } else if (planName.includes('Free')) {
+            amount = '₹0';
+          }
+          document.getElementById('selectedPlan').textContent = planName + ' (Annual)';
+          document.getElementById('selectedAmount').textContent = amount;
+        });
+      });
+    });
+    // --- END PRICING CARD CLICK HANDLERS ---
+
+    // --- CONTENT GENERATION FUNCTION WITH JWT AUTHENTICATION ---
+    // Content generation function (UPDATED TO USE /api/content/generate-gemini AND JWT)
+    async function generateContent() {
+      const keyword = document.getElementById("keywordInput").value.trim();
+      if (!keyword) return;
+
+      // Identify the Generate button for visual feedback
+      const generateButton = document.querySelector('#keywordInput').nextElementSibling; // Gets the button next to the input
+      const originalButtonText = generateButton.innerHTML;
+
+      try {
+         // Disable button/input while processing and show loading state
+         generateButton.disabled = true;
+         generateButton.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Generating...';
+
+         // --- CALL YOUR NEW BACKEND ENDPOINT WITH JWT TOKEN ---
+         // Get stored JWT token
+         const userToken = localStorage.getItem('bbai_user_token'); // Or sessionStorage
+
+         if (!userToken) {
+           alert('Please log in to generate content.');
+           // Optionally, open login/signup modal
+           const trialModal = new bootstrap.Modal(document.getElementById('trialModal'));
+           trialModal.show();
+           return; // Exit function early
+         }
+
+         const response = await fetch('/api/content/generate-gemini', { // <-- UPDATED URL
+           method: 'POST',
+           headers: {
+             'Content-Type': 'application/json',
+             'Authorization': `Bearer ${userToken}` // <-- JWT TOKEN HEADER
+             // Agar aapke paas authentication token system hai, to 'Authorization' header bhi add karein
+             // 'Authorization': 'Bearer ' + userToken
+           },
+           body: JSON.stringify({ keyword: keyword }) // Send the keyword to your backend
+           // Agar aap authenticated user ke liye API key bhejna chahte hain, to body me add karein:
+           // body: JSON.stringify({ keyword: keyword, apiKey: currentUser.apiKey }) // Agar aapko chaho to
+         });
+         // --- END OF CALL TO YOUR NEW BACKEND ---
+
+         const data = await response.json();
+
+         if (response.ok) {
+            // Populate the DOM with titles, descriptions, hashtags received from YOUR backend
+            populateContent(data.titles, data.descriptions, data.hashtags);
+         } else {
+            // Specific error handling for auth failures
+            if (response.status === 401 || response.status === 403) {
+                alert('Session expired or invalid token. Please log in again.');
+                localStorage.removeItem('bbai_user_token'); // Expired token hata do
+                // Optionally, redirect to login or open login modal
+                const trialModal = new bootstrap.Modal(document.getElementById('trialModal'));
+                trialModal.show();
+            } else {
+                 alert('Error: ' + (data.error || 'Failed to generate content.'));
+            }
+         }
+      } catch (error) {
+         console.error('Frontend error:', error);
+         alert('An error occurred. Please try again.');
+      } finally {
+         // Re-enable button and restore original text
+         generateButton.disabled = false;
+         generateButton.innerHTML = originalButtonText; // Restore original text
+      }
+    }
+
+    // Function to display the generated content on the page (MAKE SURE THIS FUNCTION EXISTS)
+    function populateContent(titles, descriptions, hashtags) {
+         const titlesList = document.getElementById("titlesList");
+         const descList = document.getElementById("descList");
+         const hashtagsList = document.getElementById("hashtagsList");
+         titlesList.innerHTML = '';
+         descList.innerHTML = '';
+         hashtagsList.innerHTML = '';
+
+         titles.forEach(title => {
+           const li = document.createElement("li");
+           li.className = "list-group-item";
+           li.textContent = title;
+           titlesList.appendChild(li);
+         });
+
+         descriptions.forEach(desc => {
+           const li = document.createElement("li");
+           li.className = "list-group-item";
+           li.textContent = desc;
+           descList.appendChild(li);
+         });
+
+         hashtags.forEach(tag => {
+           const span = document.createElement("span");
+           span.className = "hashtag";
+           span.textContent = tag;
+           hashtagsList.appendChild(span);
+         });
+
+         document.getElementById("generatedOutput").style.display = "block";
+    }
+    // --- END OF UPDATED FRONTEND CODE ---
+  </script>
+  </body>
+</html>
